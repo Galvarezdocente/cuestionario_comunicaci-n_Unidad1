@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuestionario Unidad I - Comunicación y Redacción</title>
+<style>
+  :root{
+    --azul:#005B9A;
+    --azul-oscuro:#003B64;
+    --celeste:#EAF4FA;
+    --gris:#5D6770;
+    --gris-claro:#F4F6F8;
+    --blanco:#FFFFFF;
+    --verde:#2E7D32;
+    --rojo:#B3261E;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f2f4f6;
+    color:#263238;
+    line-height:1.55;
+  }
+  header{
+    background:linear-gradient(135deg,var(--azul-oscuro),var(--azul));
+    color:white;
+    padding:28px 20px;
+    text-align:center;
+  }
+  header .marca{
+    font-size:30px;
+    font-weight:800;
+    letter-spacing:.5px;
+    margin-bottom:5px;
+  }
+  header h1{margin:5px 0;font-size:24px}
+  header p{margin:5px 0;opacity:.95}
+  main{max-width:960px;margin:28px auto;padding:0 16px}
+  .intro,.question,.results{
+    background:var(--blanco);
+    border-radius:12px;
+    box-shadow:0 3px 12px rgba(0,0,0,.08);
+  }
+  .intro{padding:20px 24px;margin-bottom:20px;border-left:6px solid var(--azul)}
+  .question{padding:22px 24px;margin:18px 0}
+  .number{
+    display:inline-block;
+    background:var(--azul);
+    color:#fff;
+    border-radius:50%;
+    width:34px;height:34px;
+    line-height:34px;text-align:center;
+    font-weight:bold;
+    margin-right:8px;
+  }
+  .question h2{
+    display:flex;align-items:center;
+    font-size:18px;margin:0 0 15px;color:var(--azul-oscuro)
+  }
+  blockquote{
+    margin:14px 0;
+    padding:12px 16px;
+    background:var(--celeste);
+    border-left:4px solid var(--azul);
+    border-radius:6px;
+  }
+  label.option{
+    display:block;
+    padding:11px 13px;
+    margin:8px 0;
+    border:1px solid #d9dee3;
+    border-radius:8px;
+    cursor:pointer;
+    transition:.15s;
+  }
+  label.option:hover{background:#f1f8fc;border-color:#8dbbd6}
+  label.option input{margin-right:9px}
+  button{
+    border:0;border-radius:8px;
+    background:var(--azul);
+    color:#fff;
+    padding:13px 24px;
+    font-size:16px;font-weight:bold;
+    cursor:pointer;
+  }
+  button:hover{background:var(--azul-oscuro)}
+  .actions{text-align:center;margin:28px 0}
+  .results{display:none;padding:26px 28px;margin-top:24px}
+  .score{
+    font-size:30px;font-weight:bold;color:var(--azul);
+    text-align:center;margin:5px 0 10px
+  }
+  .message{text-align:center;font-size:17px;margin-bottom:24px}
+  .retro{
+    border-top:1px solid #ddd;
+    padding:16px 0;
+  }
+  .retro.correct{border-left:5px solid var(--verde);padding-left:14px}
+  .retro.incorrect{border-left:5px solid var(--rojo);padding-left:14px}
+  .retro strong{color:var(--azul-oscuro)}
+  .status{font-weight:bold}
+  .correct .status{color:var(--verde)}
+  .incorrect .status{color:var(--rojo)}
+  .small{color:var(--gris);font-size:14px}
+  .progress{
+    position:sticky;top:0;z-index:5;
+    background:white;padding:9px 16px;
+    box-shadow:0 2px 6px rgba(0,0,0,.08);
+    color:var(--azul-oscuro);font-weight:bold;
+  }
+  .bar{height:7px;background:#dfe5e9;border-radius:5px;overflow:hidden;margin-top:5px}
+  .bar span{display:block;height:100%;background:var(--azul);width:0}
+  @media(max-width:600px){
+    header h1{font-size:20px}
+    .question,.intro,.results{padding:18px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="marca">IPLACEX</div>
+  <h1>Cuestionario – Unidad I</h1>
+  <p>Comunicación y Redacción</p>
+</header>
+
+<div class="progress">
+  <div id="progressText">Respondidas: 0 de 15</div>
+  <div class="bar"><span id="progressBar"></span></div>
+</div>
+
+<main>
+  <section class="intro">
+    <h2>¡Te invitamos a responder!</h2>
+    <p>Lee atentamente cada situación y selecciona una sola alternativa en cada pregunta.</p>
+    <p class="small">Al finalizar, recibirás tu puntaje, porcentaje de logro y retroalimentación para cada pregunta.</p>
+  </section>
+
+  <form id="quiz">
+
+  <div class="question">
+    <h2><span class="number">1</span> Lee la situación y responde.</h2>
+    <p>En una reunión de trabajo, una persona pregunta a sus colegas:</p>
+    <blockquote>“¿Tenemos claro, honestamente, que este plan es financieramente viable para el próximo trimestre?”</blockquote>
+    <p>Considerando la intención comunicativa implícita del mensaje, ¿qué busca principalmente el emisor?</p>
+    <label class="option"><input type="radio" name="q1" value="A"> A. Informar objetivamente sobre la viabilidad financiera del plan.</label>
+    <label class="option"><input type="radio" name="q1" value="B"> B. Expresar únicamente una duda personal sobre sus propias capacidades.</label>
+    <label class="option"><input type="radio" name="q1" value="C"> C. Solicitar una confirmación sobre los detalles financieros del plan.</label>
+    <label class="option"><input type="radio" name="q1" value="D"> D. Generar una reflexión crítica que lleve al grupo a revisar o replantear la estrategia.</label>
+  </div>
+
+  <div class="question">
+    <h2><span class="number">2</span> Lee la situación y responde.</h2>
+    <p>En una cultura específica, es costumbre que durante los funerales la familia comparta historias alegres, se ría y celebre la vida de la persona fallecida. Un extranjero, proveniente de una cultura donde estos acontecimientos son solemnes y silenciosos, comienza a hablar en voz baja y a expresar formalmente su pésame.</p>
+    <p>¿Qué factor de la situación comunicativa influye principalmente en la adecuación de su comportamiento?</p>
+    <label class="option"><input type="radio" name="q2" value="A"> A. El acto locutivo, porque el mensaje fue expresado verbalmente.</label>
+    <label class="option"><input type="radio" name="q2" value="B"> B. La relación social, porque no existe un vínculo cercano con los interlocutores.</label>
+    <label class="option"><input type="radio" name="q2" value="C"> C. El contexto, porque las pautas sociales y culturales de la situación son diferentes.</label>
+    <label class="option"><input type="radio" name="q2" value="D"> D. La intención comunicativa, porque expresar condolencias siempre resulta inadecuado.</label>
+  </div>
+
+  <div class="question">
+    <h2><span class="number">3</span> Lee la situación y responde.</h2>
+    <p>Un lector analiza una cita de Bruce Lee sobre la capacidad de adaptación y la compara con distintas interpretaciones históricas de la metáfora del agua relacionadas con el poder y la adaptación política.</p>
+    <p>¿Qué nivel de lectura está desarrollando principalmente?</p>
+    <label class="option"><input type="radio" name="q3" value="A"> A. Literal, porque identifica las afirmaciones explícitas del texto.</label>
+    <label class="option"><input type="radio" name="q3" value="B"> B. Inferencial, porque únicamente deduce el significado implícito de la metáfora.</label>
+    <label class="option"><input type="radio" name="q3" value="C"> C. Crítico, porque relaciona el mensaje con su contexto y construye una valoración sobre este.</label>
+    <label class="option"><input type="radio" name="q3" value="D"> D. Perlocutivo, porque determina exclusivamente el efecto que produce la cita.</label>
+  </div>
+
+  <div class="question">
+    <h2><span class="number">4</span> Lee el fragmento y responde.</h2>
+    <blockquote>“La compra es la principal forma de acceso a los libros (71%), mientras que la segunda corresponde a los regalos (41%). Solo un 15% señala acceder a ellos mediante bibliotecas.”</blockquote>
+    <p>¿Cuál de las siguientes conclusiones puede inferirse directamente de la información presentada?</p>
+    <label class="option"><input type="radio" name="q4" value="A"> A. Las personas no confían en las bibliotecas como fuente de acceso a la lectura.</label>
+    <label class="option"><input type="radio" name="q4" value="B"> B. Es más frecuente recibir un libro como regalo que acceder a él mediante una biblioteca.</label>
+    <label class="option"><input type="radio" name="q4" value="C"> C. El 71% de las personas accede a los libros exclusivamente mediante la compra.</label>
+    <label class="option"><input type="radio" name="q4" value="D"> D. Las políticas de fomento lector se concentran principalmente en promover los regalos.</label>
+  </div>
+
+  <div class="question">
+    <h2><span class="number">5</span> Lee el fragmento y responde.</h2>
+    <blockquote>“El teletrabajo ha modificado la organización de muchas actividades laborales. Esta modalidad permite reducir los desplazamientos y puede facilitar una mayor flexibilidad horaria. Sin embargo, también requiere establecer límites entre el tiempo laboral y personal.”</blockquote>
+    <p>¿Cuál alternativa identifica correctamente una idea principal (IP) y una idea secundaria (IS)?</p>
+    <label class="option"><input type="radio" name="q5" value="A"> A. IP: El teletrabajo ha modificado la organización laboral. IS: Permite reducir los desplazamientos.</label>
+    <label class="option"><input type="radio" name="q5" value="B"> B. IP: Las personas deben establecer límites entre su vida laboral y personal. IS: El teletrabajo ha modificado las actividades laborales.</label>
+    <label class="option"><input type="radio" name="q5" value="C"> C. IP: La flexibilidad horaria es el principal beneficio del teletrabajo. IS: Las actividades laborales han cambiado.</label>
+    <label class="option"><input type="radio" name="q5" value="D"> D. IP: Reducir los desplazamientos es la principal característica del teletrabajo. IS: Existen cambios en la organización laboral.</label>
+  </div>
+
+  <div class="question">
+    <h2><span class="number">6</span> Lee la situación y responde.</h2>
+    <p>Un estudiante está redactando un informe sobre un problema ambiental. ¿Cuál de las siguientes acciones sería contraproducente para la introducción?</p>
+    <label class="option"><input type="radio" name="q6" value="A"> A. Presentar y contextualizar el tema.</label>
+    <label class="option"><input type="radio" name="q6" value="B"> B. Anticipar la idea central que se desarrollará.</label>
+    <label class="option"><input type="radio" name="q6" value="C"> C. Incorporar numerosos ejemplos y citas detalladas para desarrollar los argumentos.</label>
+    <label class="option"><input type="radio" name="q6" value="D"> D. Señalar brevemente cómo se abordará el tema.</label>
+  </div>
+
+  <div class="question">
+    <h2><span class="number">7</span> Lee la situación y responde.</h2>
+    <p>Durante una ceremonia oficial, una autoridad señala:</p>
+    <blockquote>“Queda oficialmente inaugurado este centro comunitario”.</blockquote>
+    <p>Considerando el contexto institucional y el efecto producido por el enunciado, ¿qué tipo de acto de habla corresponde?</p>
+    <label class="option"><input type="radio" name="q7" value="A"> A. Asertivo, porque informa sobre la existencia del centro.</label>
+    <label class="option"><input type="radio" name="q7" value="B"> B. Directivo, porque solicita a las personas utilizar el centro.</label>
+    <label class="option"><input type="radio" name="q7" value="C"> C. Declarativo, porque mediante el enunciado se modifica el estado de una situación.</label>
+    <label class="option"><input type="radio" name="q7" value="D"> D. Expresivo, porque manifiesta satisfacción por la inauguración.</label>
+  </div>
+
+  <div class="question">
+    <h2><span class="number">8</span> Lee la situación y responde.</h2>
+    <p>En el material de estudio, el desarrollo de un texto se compara con el “plato estrella” o “más sustancioso” de una comida. ¿Cuál es la función principal de esta sección?</p>
+    <label class="option"><input type="radio" name="q8" value="A"> A. Sintetizar las ideas centrales y verificar el cumplimiento del objetivo.</label>
+    <label class="option"><input type="radio" name="q8" value="B"> B. Presentar una panorámica general del tema.</label>
+    <label class="option"><input type="radio" name="q8" value="C"> C. Profundizar, ejemplificar, argumentar y ampliar las ideas centrales del texto.</label>
+    <label class="option"><input type="radio" name="q8" value="D"> D. Presentar por primera vez el tema y captar la atención del lector.</label>
+  </div>
+
+  <div class="question">
+    <h2><span class="number">9</span> Lee el fragmento y responde.</h2>
+    <blockquote>“El uso de bicicletas como medio de transporte ha aumentado en distintas ciudades. Además de disminuir los desplazamientos en automóvil, su utilización puede contribuir a reducir la contaminación y favorecer formas de movilidad más sostenibles.”</blockquote>
+    <p>¿Cuál alternativa presenta correctamente el tema, la idea principal y una idea secundaria?</p>
+    <label class="option"><input type="radio" name="q9" value="A"> A. Tema: contaminación ambiental. IP: Los automóviles contaminan las ciudades. IS: Las bicicletas son un medio de transporte.</label>
+    <label class="option"><input type="radio" name="q9" value="B"> B. Tema: transporte urbano. IP: El uso de bicicletas favorece una movilidad más sostenible. IS: Puede disminuir los desplazamientos en automóvil.</label>
+    <label class="option"><input type="radio" name="q9" value="C"> C. Tema: bicicletas. IP: Las bicicletas son mejores que los automóviles. IS: Las ciudades deberían prohibir los automóviles.</label>
+    <label class="option"><input type="radio" name="q9" value="D"> D. Tema: contaminación. IP: Las bicicletas eliminan la contaminación. IS: Su utilización aumenta los desplazamientos.</label>
+  </div>
+
+  <div class="question">
+    <h2><span class="number">10</span> Lee el fragmento y responde.</h2>
+    <blockquote>“Durante el último trimestre, la productividad del equipo disminuyó un 20%. El registro de asistencia, sin embargo, no evidencia un aumento de ausencias por enfermedad.”</blockquote>
+    <p>¿Cuál de las siguientes afirmaciones constituye una conclusión sustentada directamente por la información disponible?</p>
+    <label class="option"><input type="radio" name="q10" value="A"> A. El descenso de productividad no parece estar relacionado con un aumento de ausencias por enfermedad.</label>
+    <label class="option"><input type="radio" name="q10" value="B"> B. La baja productividad se debe a la falta de motivación de los trabajadores.</label>
+    <label class="option"><input type="radio" name="q10" value="C"> C. El gerente inventó los datos para justificar futuros despidos.</label>
+    <label class="option"><input type="radio" name="q10" value="D"> D. El equipo presenta necesariamente problemas de cooperación.</label>
+  </div>
+
+  <div class="question">
+    <h2><span class="number">11</span> Lee la situación y responde.</h2>
+    <p>En una negociación laboral, el representante sindical señala:</p>
+    <blockquote>“Garantizamos que, si se cumplen las condiciones acordadas, la huelga será suspendida de inmediato”.</blockquote>
+    <p>¿Qué tipo de acto de habla se realiza principalmente?</p>
+    <label class="option"><input type="radio" name="q11" value="A"> A. Asertivo, porque afirma una situación futura.</label>
+    <label class="option"><input type="radio" name="q11" value="B"> B. Expresivo, porque manifiesta un deseo.</label>
+    <label class="option"><input type="radio" name="q11" value="C"> C. Directivo, porque solicita una acción a la gerencia.</label>
+    <label class="option"><input type="radio" name="q11" value="D"> D. Compromisorio, porque asume una obligación bajo determinadas condiciones.</label>
+  </div>
+
+  <div class="question">
+    <h2><span class="number">12</span> Lee la afirmación y responde.</h2>
+    <p>Daniel Cassany plantea que la comprensión no es un fenómeno de “blanco o negro”, sino que existen diferentes grados y niveles de comprensión.</p>
+    <p>¿Qué implica esta afirmación para quien busca comprender la intención comunicativa de un autor?</p>
+    <label class="option"><input type="radio" name="q12" value="A"> A. La comprensión debe limitarse a la información literal del texto.</label>
+    <label class="option"><input type="radio" name="q12" value="B"> B. Cada texto posee necesariamente una única interpretación independiente del contexto.</label>
+    <label class="option"><input type="radio" name="q12" value="C"> C. Es necesario desarrollar la capacidad de inferir e interpretar aquello que no se encuentra expresado de manera explícita.</label>
+    <label class="option"><input type="radio" name="q12" value="D"> D. Una comprensión adecuada solo es posible cuando se entiende absolutamente todo el contenido.</label>
+  </div>
+
+  <div class="question">
+    <h2><span class="number">13</span> Lee la situación y responde.</h2>
+    <p>Un trabajador debe informar a su jefatura sobre un retraso inesperado en un proyecto. Para hacerlo, utiliza un lenguaje preciso, claro y técnico, evitando expresiones ambiguas o modismos.</p>
+    <p>¿Por qué esta elección resulta adecuada?</p>
+    <label class="option"><input type="radio" name="q13" value="A"> A. Porque la comunicación debe considerar la intención, el destinatario y las características del contexto para lograr mayor efectividad.</label>
+    <label class="option"><input type="radio" name="q13" value="B"> B. Porque en cualquier contexto laboral es obligatorio utilizar lenguaje técnico.</label>
+    <label class="option"><input type="radio" name="q13" value="C"> C. Porque toda comunicación con una jefatura debe expresar emociones formales.</label>
+    <label class="option"><input type="radio" name="q13" value="D"> D. Porque adaptar el lenguaje al contexto impide considerar los conocimientos compartidos entre los interlocutores.</label>
+  </div>
+
+  <div class="question">
+    <h2><span class="number">14</span> Lee la pregunta y responde.</h2>
+    <p>¿Cuál de las siguientes opciones describe mejor la función del cierre o conclusión de un texto?</p>
+    <label class="option"><input type="radio" name="q14" value="A"> A. Presentar por primera vez el tema y anticipar la idea central.</label>
+    <label class="option"><input type="radio" name="q14" value="B"> B. Incorporar nuevos argumentos que no fueron desarrollados anteriormente.</label>
+    <label class="option"><input type="radio" name="q14" value="C"> C. Reforzar la información más relevante, sintetizar el recorrido realizado y, cuando corresponda, incorporar un balance, reflexión o proyección.</label>
+    <label class="option"><input type="radio" name="q14" value="D"> D. Desarrollar en profundidad los principales ejemplos que sustentan la idea central.</label>
+  </div>
+
+  <div class="question">
+    <h2><span class="number">15</span> Lee la pregunta y responde.</h2>
+    <p>¿Cuál de las siguientes características constituye una dificultad propia de la lectura en comparación con una conversación y explica, en parte, la necesidad de desarrollar habilidades de comprensión lectora?</p>
+    <label class="option"><input type="radio" name="q15" value="A"> A. La lectura siempre utiliza un vocabulario más técnico que la conversación.</label>
+    <label class="option"><input type="radio" name="q15" value="B"> B. En una conversación no existe un orden comunicativo.</label>
+    <label class="option"><input type="radio" name="q15" value="C"> C. En la lectura no podemos interrogar directamente al autor para aclarar aquello que no comprendimos.</label>
+    <label class="option"><input type="radio" name="q15" value="D"> D. Los textos escritos no pueden ser leídos más de una vez.</label>
+  </div>
+
+  <div class="actions">
+    <button type="button" onclick="calificar()">Finalizar cuestionario</button>
+  </div>
+  </form>
+
+  <section id="results" class="results">
+    <h2 style="text-align:center;color:#003B64">Resultados</h2>
+    <div id="score" class="score"></div>
+    <div id="message" class="message"></div>
+    <div id="retroalimentacion"></div>
+    <div class="actions">
+      <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">Volver al cuestionario</button>
+    </div>
+  </section>
+</main>
+
+<script>
+const respuestas = {
+  q1:"D", q2:"C", q3:"C", q4:"B", q5:"A",
+  q6:"C", q7:"C", q8:"C", q9:"B", q10:"A",
+  q11:"D", q12:"C", q13:"A", q14:"C", q15:"C"
+};
+
+const retros = {
+  q1:"La pregunta busca generar una revisión crítica del plan y promover un posible replanteamiento de la estrategia. Esto se relaciona con la intención comunicativa y con la fuerza ilocutiva del mensaje.",
+  q2:"El contexto comprende las circunstancias sociales y culturales de una situación comunicativa. Una conducta adecuada en un contexto puede interpretarse de otra manera en un contexto diferente.",
+  q3:"La lectura crítica considera la intención del autor, el contexto y otros elementos que permiten valorar el mensaje. Relacionar la cita con diferentes contextos históricos corresponde a este nivel.",
+  q4:"La inferencia permite relacionar información explícita para obtener una conclusión que no aparece formulada literalmente. Los porcentajes permiten establecer que recibir libros como regalo es más frecuente que acceder a ellos mediante bibliotecas.",
+  q5:"La idea principal expresa la información central que se comunica sobre el tema, mientras las ideas secundarias la complementan o amplían. En este caso, los beneficios y desafíos desarrollan la idea general sobre el teletrabajo.",
+  q6:"La introducción debe presentar y contextualizar el tema, anticipar la idea central y orientar al lector. La profundización mediante numerosos ejemplos y citas corresponde principalmente al desarrollo.",
+  q7:"Los actos declarativos producen un cambio en el estado de una situación cuando el enunciado se realiza en un contexto que le otorga autoridad. Por eso, declarar inaugurado un espacio es un acto declarativo.",
+  q8:"El desarrollo es la parte más extensa del texto y permite profundizar, explicar, ejemplificar, argumentar y ampliar las ideas centrales planteadas en la introducción.",
+  q9:"El tema corresponde al asunto general; la idea principal expresa aquello que se dice sobre ese tema y la idea secundaria complementa o desarrolla esa información. El fragmento destaca el aporte de las bicicletas a una movilidad más sostenible.",
+  q10:"Una inferencia debe construirse a partir de las pistas disponibles. La alternativa correcta relaciona directamente el descenso de productividad con el dato de que no aumentaron las ausencias por enfermedad, sin introducir explicaciones no sustentadas.",
+  q11:"Los actos compromisorios implican que el hablante asume una obligación, deber o compromiso respecto de una acción futura. 'Garantizar' es un ejemplo de este tipo de acto.",
+  q12:"La comunicación no siempre expresa de manera literal toda la información. Comprender implica identificar lo explícito y también inferir e interpretar aquello que se encuentra implícito.",
+  q13:"La forma de comunicar depende de la intención, el destinatario y el contexto. Adaptar el lenguaje permite que el mensaje sea más claro y efectivo para quienes participan en la situación comunicativa.",
+  q14:"El cierre permite recuperar los puntos centrales, reforzar la información relevante y cerrar el recorrido desarrollado. Según el texto, también puede incorporar un balance, reflexión o proyección.",
+  q15:"En una conversación podemos preguntar al interlocutor cuando algo no queda claro. En cambio, frente a un texto escrito debemos utilizar nuestras propias habilidades de comprensión para interpretar el mensaje."
+};
+
+function actualizarProgreso(){
+  let n=0;
+  for(let i=1;i<=15;i++){
+    if(document.querySelector('input[name="q'+i+'"]:checked')) n++;
+  }
+  document.getElementById("progressText").textContent = `Respondidas: ${n} de 15`;
+  document.getElementById("progressBar").style.width = `${(n/15)*100}%`;
+}
+document.querySelectorAll('input[type="radio"]').forEach(x=>x.addEventListener("change",actualizarProgreso));
+
+function calificar(){
+  let puntaje=0, respondidas=0;
+  let html="";
+  for(let i=1;i<=15;i++){
+    const name="q"+i;
+    const elegido=document.querySelector(`input[name="${name}"]:checked`);
+    const correcta=respuestas[name];
+    if(elegido) respondidas++;
+    const esCorrecta=elegido && elegido.value===correcta;
+    if(esCorrecta) puntaje++;
+
+    html += `<div class="retro ${esCorrecta?'correct':'incorrect'}">
+      <div class="status">${esCorrecta?'✓ Correcta':'✗ Incorrecta o sin respuesta'}</div>
+      <p><strong>Pregunta ${i}</strong> — Respuesta correcta: <strong>${correcta}</strong></p>
+      <p>${retros[name]}</p>
+    </div>`;
+  }
+
+  const porcentaje=Math.round((puntaje/15)*100);
+  let mensaje="";
+  if(porcentaje>=90) mensaje="Excelente desempeño. Demuestras un dominio muy sólido de los contenidos trabajados.";
+  else if(porcentaje>=70) mensaje="Buen desempeño. Has logrado comprender gran parte de los contenidos; revisa la retroalimentación para seguir fortaleciendo tus aprendizajes.";
+  else if(porcentaje>=50) mensaje="Tu desempeño muestra avances, pero es recomendable volver a revisar los contenidos y reforzar especialmente las preguntas que presentaron dificultad.";
+  else mensaje="Te recomendamos revisar nuevamente los materiales de la Unidad I y utilizar la retroalimentación para identificar los contenidos que necesitas reforzar.";
+
+  document.getElementById("score").textContent=`${puntaje} de 15 correctas — ${porcentaje}%`;
+  document.getElementById("message").textContent=mensaje;
+  document.getElementById("retroalimentacion").innerHTML=
+    `<p><strong>Respuestas contestadas:</strong> ${respondidas} de 15.</p>`+html;
+  document.getElementById("results").style.display="block";
+  document.getElementById("results").scrollIntoView({behavior:"smooth"});
+}
+</script>
+</body>
+</html>
